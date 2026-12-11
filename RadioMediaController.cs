@@ -781,6 +781,15 @@ namespace TLDMediaExt
                         break;
 
                     case RadioPlaybackAction.Resume:
+                        // In a shared session the track went on while this radio was off (a player who joined
+                        // late, or turned the knob later): start where everyone else is, not where it stopped.
+                        if (MpVolumeSync.InMultiplayerSession && hasClip && s.Source.clip.length > 0.5f)
+                        {
+                            float expected = (float)Math.Max(0.0, MpVolumeSync.SessionTime - s.StartSessionTime);
+                            if (s.LoopTrack) expected %= s.Source.clip.length;
+                            if (expected < s.Source.clip.length - 0.25f)
+                                try { s.Source.time = expected; } catch { }
+                        }
                         if (s.Source.time > 0.01f) s.Source.UnPause();
                         if (!s.Source.isPlaying) s.Source.Play();
                         s.HasStartedPlayback = true;
