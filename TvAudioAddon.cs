@@ -457,6 +457,10 @@ window.__tldTvAudio = {
                 File.Exists(Path.Combine(Plugin.UblockDir, "manifest.json")))
             {
                 ublockDir = Plugin.UblockDir;
+                // Under Proton the browser is the Linux build, a Linux program: it needs the folder's Linux path,
+                // not the Windows one (Z:\...), or it never starts. No Linux path: start without uBlock.
+                if (TvBrowser.Browser.UnderWine && TvBrowser.Browser.Linux)
+                    ublockDir = TvBrowser.Browser.UnixName(ublockDir);
             }
             return MediaMath.PatchCefArgs(raw, unmute, autoplay, ublockDir);
         }
