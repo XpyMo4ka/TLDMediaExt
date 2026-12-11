@@ -390,7 +390,9 @@ window.__tldTvAudio = {
 
             // 3. Postfix TvSound/SoundSource.Settings so synced per-TV volume drives native Unity AudioSource
             var soundTargetType = _tvSoundType ?? soundSourceType;
-            if (HasNativeAudio && soundTargetType != null)
+            // A standalone TV Browser (the embedded one stayed off) has each TV's own volume, shared, since 0.5.0:
+            // setting its sound's volume here would override its volume keys.
+            if (HasNativeAudio && soundTargetType != null && TvBrowser.Plugin.Initialized)
             {
                 try
                 {
