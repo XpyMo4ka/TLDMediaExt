@@ -85,7 +85,7 @@ namespace TvBrowser
         /// The one this game uses (Init). A file named windows-build in Dir takes the Windows build under Wine too,
         /// without its sandbox (Wine has none): only to test that build on Linux.
         public static Package Pinned = CefWindows;
-        private static bool Linux => Pinned == CefLinux;
+        internal static bool Linux => Pinned == CefLinux;
 
         public enum Phase { Missing, Downloading, Off, Starting, Running, Failed }
         public static Phase Now = Phase.Missing;

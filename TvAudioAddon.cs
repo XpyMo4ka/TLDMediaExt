@@ -390,7 +390,9 @@ window.__tldTvAudio = {
 
             // 3. Postfix TvSound/SoundSource.Settings so synced per-TV volume drives native Unity AudioSource
             var soundTargetType = _tvSoundType ?? soundSourceType;
-            if (HasNativeAudio && soundTargetType != null)
+            // A standalone TV Browser (the embedded one stayed off) has each TV's own volume, shared, since 0.5.0:
+            // setting its sound's volume here would override its volume keys.
+            if (HasNativeAudio && soundTargetType != null && TvBrowser.Plugin.Initialized)
             {
                 try
                 {
@@ -457,6 +459,10 @@ window.__tldTvAudio = {
                 File.Exists(Path.Combine(Plugin.UblockDir, "manifest.json")))
             {
                 ublockDir = Plugin.UblockDir;
+                // Under Proton the browser is the Linux build, a Linux program: it needs the folder's Linux path,
+                // not the Windows one (Z:\...), or it never starts. No Linux path: start without uBlock.
+                if (TvBrowser.Browser.UnderWine && TvBrowser.Browser.Linux)
+                    ublockDir = TvBrowser.Browser.UnixName(ublockDir);
             }
             return MediaMath.PatchCefArgs(raw, unmute, autoplay, ublockDir);
         }

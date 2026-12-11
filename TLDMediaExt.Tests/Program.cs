@@ -122,7 +122,8 @@ internal static class Program
         string sampleSums = "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa  yt-dlp.exe\n" +
                             "0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef  yt-dlp_win.zip\n";
         Assert(MediaMath.ParseChecksumFile(sampleSums, "yt-dlp_win.zip") == "0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef", "ParseChecksumFile extracts yt-dlp_win.zip hash");
-        string denoSum = "ABCDEF0123456789ABCDEF0123456789ABCDEF0123456789ABCDEF0123456789  deno-x86_64-pc-windows-msvc.zip";
+        // Deno's real .sha256sum file: PowerShell's Get-FileHash list, CRLF (as published for Deno 2.x)
+        string denoSum = "\r\nAlgorithm : SHA256\r\nHash      : ABCDEF0123456789ABCDEF0123456789ABCDEF0123456789ABCDEF0123456789\r\nPath      : C:\\a\\deno\\deno\\target\\release\\deno-x86_64-pc-windows-msvc.zip\r\n\r\n";
         Assert(MediaMath.ParseChecksumFile(denoSum, "deno-x86_64-pc-windows-msvc.zip") == "abcdef0123456789abcdef0123456789abcdef0123456789abcdef0123456789", "ParseChecksumFile lowercases Deno hash");
         Assert(MediaMath.ParseChecksumFile("not-a-hash  yt-dlp_win.zip", "yt-dlp_win.zip") == null, "ParseChecksumFile rejects malformed hash");
 

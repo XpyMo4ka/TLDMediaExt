@@ -189,6 +189,23 @@ namespace TLDMediaExt
                     return parts[0].ToLowerInvariant();
                 }
             }
+            // PowerShell's Get-FileHash list, which Deno publishes:
+            //   Algorithm : SHA256 / Hash      : EFDE... / Path      : C:\...\deno-x86_64-pc-windows-msvc.zip
+            string psHash = null, psPath = null;
+            for (int i = 0; i < lines.Length; i++)
+            {
+                int colon = lines[i].IndexOf(':');
+                if (colon <= 0) continue;
+                string key = lines[i].Substring(0, colon).Trim(), value = lines[i].Substring(colon + 1).Trim();
+                if (string.Equals(key, "Hash", StringComparison.OrdinalIgnoreCase)) psHash = value;
+                else if (string.Equals(key, "Path", StringComparison.OrdinalIgnoreCase)) psPath = value;
+            }
+            if (psHash != null && RxSha256Hex.IsMatch(psHash) &&
+                (string.IsNullOrEmpty(targetFileName) || psPath == null ||
+                 psPath.EndsWith("\\" + targetFileName, StringComparison.OrdinalIgnoreCase) ||
+                 psPath.EndsWith("/" + targetFileName, StringComparison.OrdinalIgnoreCase) ||
+                 string.Equals(psPath, targetFileName, StringComparison.OrdinalIgnoreCase)))
+                return psHash.ToLowerInvariant();
             return null;
         }
 
