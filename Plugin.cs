@@ -10,6 +10,8 @@ namespace TLDMediaExt
 {
     [BepInPlugin(Guid, Name, Version)]
     [BepInDependency("tldrevamp.core", BepInDependency.DependencyFlags.SoftDependency)]
+    // the standalone TV Browser loads first, so the embedded one sees it and stays off
+    [BepInDependency("tldrevamp.tvbrowser", BepInDependency.DependencyFlags.SoftDependency)]
     public sealed class Plugin : BaseUnityPlugin
     {
         public const string Guid = "tldmedia.ext";
